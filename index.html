@@ -77,6 +77,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
     <div class="controls">
       <button id="play">▶ Play message</button>
       <button class="secondary" id="pause">Ⅱ Pause</button>
+      <button class="secondary" id="resume">▶ Resume</button>
       <button class="secondary" id="stop">■ Stop</button>
       <button class="secondary" id="replay">↻ Replay</button>
     </div>
@@ -123,23 +124,65 @@ function chooseMaleSoundingVoice(){
   const maleHints=/male|man|david|mark|daniel|george|james|guy|ryan|fred|aaron|arthur|tom/i;
   return pool.find(v=>maleHints.test(v.name))||pool.find(v=>/google.*english|english.*(us|uk|australia)/i.test(v.name))||pool[0];
 }
+// Narration is deliberately plain text: decorative hearts and emoji stay on screen
+// but are never passed to text-to-speech.
+const narrationText = `Hey Joy.
+
+I just wanted to remind you how special you are to me. You bring a kind of happiness that is difficult to put into words, and even the simplest moments feel brighter when I think of you.
+
+I may not always find the perfect words, but I hope you never doubt that you matter. Your smile, your heart, and the person you are mean more than you know.
+
+If I could send one thing through this little screen, it would be a warm hug and a reminder that someone is thinking of you.
+
+Keep shining, Joy. You are one of a kind.`;
+
+let activeUtterance = null;
 function speak(){
-  if(!('speechSynthesis' in window)){document.getElementById('voiceStatus').textContent="Speech narration isn't supported by this browser.";return}
+  if(!('speechSynthesis' in window)){
+    document.getElementById('voiceStatus').textContent="Speech narration isn't supported by this browser.";
+    return;
+  }
   speechSynthesis.cancel();
-  speech=new SpeechSynthesisUtterance(loveMessage);
-  const voice=chooseMaleSoundingVoice();
-  if(voice)speech.voice=voice;
-  speech.lang=voice?voice.lang:'en-US';
-  speech.rate=0.88;speech.pitch=0.78;speech.volume=1;
-  speech.onstart=()=>document.getElementById('voiceStatus').textContent="Playing the message.";
-  speech.onend=()=>document.getElementById('voiceStatus').textContent="Message finished. Tap replay to hear it again.";
-  speech.onerror=()=>document.getElementById('voiceStatus').textContent="Your device couldn't play the narration. Check its text-to-speech settings.";
-  speechSynthesis.speak(speech);
+  activeUtterance = new SpeechSynthesisUtterance(narrationText);
+  const voice = chooseMaleSoundingVoice();
+  if(voice) activeUtterance.voice = voice;
+  activeUtterance.lang = voice ? voice.lang : 'en-US';
+  activeUtterance.rate = 0.88;
+  activeUtterance.pitch = 0.78;
+  activeUtterance.volume = 1;
+  activeUtterance.onstart = () => {
+    document.getElementById('voiceStatus').textContent = "Playing the message.";
+  };
+  activeUtterance.onend = () => {
+    document.getElementById('voiceStatus').textContent = "Message finished. Tap replay to hear it again.";
+  };
+  activeUtterance.onerror = () => {
+    document.getElementById('voiceStatus').textContent = "Your device couldn't play the narration. Check its text-to-speech settings.";
+  };
+  speechSynthesis.speak(activeUtterance);
 }
-document.getElementById('play').onclick=speak;
-document.getElementById('pause').onclick=()=>{if(window.speechSynthesis&&speechSynthesis.speaking){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}};
-document.getElementById('stop').onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();document.getElementById('voiceStatus').textContent="Narration stopped."};
-document.getElementById('replay').onclick=speak;
+document.getElementById('play').onclick = speak;
+document.getElementById('pause').onclick = () => {
+  if(window.speechSynthesis && speechSynthesis.speaking && !speechSynthesis.paused){
+    speechSynthesis.pause();
+    document.getElementById('voiceStatus').textContent = "Paused. Tap Resume to continue.";
+  }
+};
+document.getElementById('resume').onclick = () => {
+  if(window.speechSynthesis && speechSynthesis.paused){
+    speechSynthesis.resume();
+    document.getElementById('voiceStatus').textContent = "Resuming the message.";
+  } else if(window.speechSynthesis && speechSynthesis.speaking){
+    document.getElementById('voiceStatus').textContent = "The message is already playing.";
+  } else {
+    speak();
+  }
+};
+document.getElementById('stop').onclick = () => {
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  document.getElementById('voiceStatus').textContent = "Narration stopped.";
+};
+document.getElementById('replay').onclick = speak;
 function hearts(){
   for(let i=0;i<18;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*25)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10500)},i*250);
 }
