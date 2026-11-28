@@ -3,218 +3,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOVECRYPT | A Secret For You ❤️</title>
+<meta name="theme-color" content="#09040d">
+<title>LOVECRYPT | For Joy</title>
 <style>
+:root{--pink:#ff4fa3;--hot:#ff1f87;--gold:#ffd78a;--bg:#09040d;--panel:#140b18;--muted:#c6a9bd}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at center,#25091b,#050008 75%);color:#ff4f9a;font-family:Consolas,monospace;display:flex;align-items:center;justify-content:center;overflow-x:hidden;padding:20px 0}
-.terminal{width:92%;max-width:650px;padding:25px;background:rgba(10,0,12,.96);border:1px solid #ff2f87;border-radius:15px;box-shadow:0 0 15px #ff2f87,0 0 45px rgba(255,47,135,.25);position:relative;z-index:2}
-.header{text-align:center;border-bottom:1px solid #702044;padding-bottom:15px}
-h1{color:#ff4f9a;text-shadow:0 0 15px #ff2f87;font-size:27px;letter-spacing:3px}
-.subtitle{color:#b77a99;font-size:11px}
-.line{color:#ff8cbd;font-size:13px;line-height:1.9}
-input,button{width:100%;padding:14px;margin-top:13px;font-family:inherit;border-radius:7px;font-size:14px}
-input{background:#120713;border:1px solid #ff4f9a;color:white;outline:none}
-input:focus{box-shadow:0 0 12px #ff2f87}
-button{background:linear-gradient(90deg,#ff247e,#ff70ae);color:#18000b;border:none;font-weight:bold;cursor:pointer;transition:.3s}
-button:hover{box-shadow:0 0 20px #ff2f87;transform:scale(1.02)}
-button:disabled{opacity:.5;cursor:wait}
-#status{margin-top:15px;font-size:12px;color:#ff8cbd;min-height:20px;text-align:center}
-.progress{width:100%;height:7px;background:#30101f;margin-top:12px;border-radius:10px;display:none;overflow:hidden}
-#bar{height:100%;width:0%;background:#ff4f9a;box-shadow:0 0 12px #ff2f87;transition:width .15s}
-#message{display:none;margin-top:25px;text-align:center;animation:reveal 1.5s ease}
-.big-heart{font-size:65px;display:block;margin:15px auto;animation:heartbeat 1s infinite;filter:drop-shadow(0 0 15px #ff2f87)}
-#typed{color:#ffd0e3;font-family:Georgia,serif;font-size:16px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center}
-.voice-controls{display:grid;gap:8px;margin:20px 0}
-.voice-controls button{background:#260c1b;color:#ff70ae;border:1px solid #ff4f9a;padding:12px}
-.voice-controls button:hover{background:#ff247e;color:white}
-.signature{color:#ff70ae;font-style:italic;margin-top:20px;font-size:17px}
-.footer{text-align:center;margin-top:25px;font-size:10px;color:#8d4268}
-.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 7s linear forwards;z-index:1;opacity:.8}
-@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
-@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
-@keyframes reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:480px){.terminal{padding:20px}h1{font-size:21px}#typed{font-size:15px}}
+body{margin:0;min-height:100vh;color:#fff;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 50% 0%,#35112e 0,#16091b 38%,#07040b 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#ff4fa3 1px,transparent 1px),linear-gradient(90deg,#ff4fa3 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{width:min(720px,92%);margin:0 auto;padding:32px 0 60px;position:relative;z-index:1}
+.brand{text-align:center;letter-spacing:5px;color:var(--pink);font-size:12px;font-weight:bold;text-shadow:0 0 15px #ff4fa3;margin:8px 0 28px}
+.panel{background:linear-gradient(145deg,rgba(35,14,36,.94),rgba(13,7,18,.96));border:1px solid rgba(255,79,163,.45);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 0 35px rgba(255,31,135,.13),inset 0 0 24px rgba(255,79,163,.04)}
+h1{text-align:center;font-size:clamp(30px,7vw,48px);margin:0 0 8px;letter-spacing:2px}
+h1 span{color:var(--pink);text-shadow:0 0 18px rgba(255,79,163,.65)}
+.subtitle{text-align:center;color:var(--muted);line-height:1.6;margin:0 0 26px}
+.terminal{font-family:ui-monospace,Consolas,monospace;color:#ff8fc4;background:#08050b;border:1px solid #52203e;border-radius:13px;padding:16px;line-height:1.7;font-size:13px;margin:20px 0}
+label{display:block;color:#f5c4dc;font-size:13px;margin:18px 0 8px}
+input{width:100%;background:#09060d;border:1px solid #743454;border-radius:10px;padding:15px;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,79,163,.12)}
+button{border:0;border-radius:999px;padding:13px 21px;font-weight:bold;cursor:pointer;color:#190812;background:linear-gradient(90deg,#ff75b8,#ffd18d);box-shadow:0 5px 20px rgba(255,79,163,.2);transition:transform .2s}
+button:active{transform:scale(.97)}
+button.secondary{background:transparent;border:1px solid #b94d83;color:#ffd6e9;box-shadow:none}
+button:disabled{opacity:.4;cursor:not-allowed}
+.center{text-align:center}
+.mainbtn{width:100%;margin-top:16px}
+.error{min-height:20px;color:#ff8fba;text-align:center;font-size:13px;margin-top:12px}
+.hidden{display:none!important}
+.progress{height:8px;background:#32152b;border-radius:20px;overflow:hidden;margin:16px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff278d,#ffd18d);box-shadow:0 0 15px #ff4fa3;transition:width .35s}
+.message{font-size:clamp(17px,4vw,20px);line-height:1.9;color:#ffe7f2;min-height:180px;white-space:pre-line}
+.signature{color:var(--gold);font-family:Georgia,serif;font-size:25px;font-style:italic;text-align:right;margin-top:20px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.heart{position:fixed;bottom:-30px;color:#ff5aa9;pointer-events:none;z-index:0;animation:floatUp linear forwards;text-shadow:0 0 12px #ff278d}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.bigheart{font-size:54px;text-align:center;color:#ff5aa9;text-shadow:0 0 25px #ff278d;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12);filter:drop-shadow(0 0 15px #ff4fa3)}}
+.note{text-align:center;color:#a98b9e;font-size:11px;line-height:1.6;margin:24px 8px 0}
+.small{font-size:12px;color:#b99aad;text-align:center;margin-top:14px}
 </style>
 </head>
 <body>
-<div class="terminal">
-  <div class="header">
-    <h1>❤️ LOVECRYPT ❤️</h1>
-    <div class="subtitle">PRIVATE ROMANTIC MESSAGE SYSTEM v3.0</div>
-  </div>
-  <br>
-  <div class="line">&gt; Initializing love protocol...</div>
-  <div class="line">&gt; Connection established ❤️</div>
-  <div class="line">&gt; A special message is waiting for you.</div>
-  <div class="line">&gt; Identity verification required.</div>
-
-  <div id="login">
-    <input type="password" id="key" placeholder="Enter your secret love key..." autocomplete="off">
-    <button id="decryptBtn" type="button" onclick="unlock()">❤️ DECRYPT MY LOVE</button>
-  </div>
-
-  <div id="status" aria-live="polite"></div>
-  <div class="progress" id="progress"><div id="bar"></div></div>
-
-  <div id="message">
-    <span class="big-heart">❤️</span>
-    <div class="voice-controls">
-      <button type="button" onclick="playVoice()">🔊 LISTEN TO MY HEART</button>
-      <button type="button" onclick="pauseVoice()">⏸ PAUSE / RESUME</button>
-      <button type="button" onclick="stopVoice()">⏹ STOP VOICE</button>
-      <button type="button" onclick="replayMessage()">💗 REPLAY MESSAGE</button>
+<div class="wrap">
+  <div class="brand">[ PRIVATE TRANSMISSION // HEART-TO-HEART ]</div>
+  <section class="panel" id="gate">
+    <h1>LOVE<span>CRYPT</span></h1>
+    <p class="subtitle">A little message, encrypted with love.<br>Prepared especially for <strong>Joy</strong> 💗</p>
+    <div class="terminal">
+      <div>&gt; INITIALIZING HEART_PROTOCOL...</div>
+      <div>&gt; RECIPIENT: JOY</div>
+      <div>&gt; MESSAGE STATUS: ENCRYPTED</div>
+      <div>&gt; ACCESS: PRIVATE</div>
     </div>
-    <pre id="typed"></pre>
-    <div class="signature">Forever yours ❤️</div>
-  </div>
+    <label for="pass">ENTER THE SECRET KEY</label>
+    <input id="pass" type="password" placeholder="Enter the password" autocomplete="off">
+    <button class="mainbtn" id="unlock">UNLOCK MY HEART ♥</button>
+    <div class="error" id="error" aria-live="polite"></div>
+  </section>
 
-  <div class="footer">ENCRYPTED WITH LOVE | AUTHORIZED HEARTS ONLY</div>
+  <section class="panel hidden" id="loading">
+    <h1><span>DECRYPTING</span></h1>
+    <p class="subtitle">Opening a message written from the heart...</p>
+    <div class="terminal" id="log">&gt; Establishing secure connection...</div>
+    <div class="progress"><span id="bar"></span></div>
+    <p class="small" id="percent">0%</p>
+  </section>
+
+  <section class="panel hidden" id="letter">
+    <div class="bigheart">♥</div>
+    <h1>For <span>Joy</span></h1>
+    <p class="subtitle">One message. One special person. A thousand feelings.</p>
+    <div class="terminal">&gt; DECRYPTION COMPLETE<br>&gt; HEART CONNECTION: ESTABLISHED</div>
+    <div class="message" id="message"></div>
+    <div class="signature">Always thinking of you, ♥</div>
+    <div class="controls">
+      <button id="play">▶ Play message</button>
+      <button class="secondary" id="pause">Ⅱ Pause</button>
+      <button class="secondary" id="stop">■ Stop</button>
+      <button class="secondary" id="replay">↻ Replay</button>
+    </div>
+    <p class="small" id="voiceStatus">Narration uses an available male-sounding device voice when one is provided.</p>
+  </section>
+  <p class="note">LOVECRYPT v4 · Made with love, just for Joy<br>This is a playful password screen, not real encryption. The password and message are visible in the HTML source.</p>
 </div>
-
 <script>
-const secretKey = "ILOVEYOU";
-const fullMessage = `MY DEAREST LOVE ❤️
+const SECRET = "ILOVEYOU";
+const loveMessage = `Hey Joy,
 
-If you are reading this, it means you have successfully unlocked something special.
+I just wanted to remind you how special you are to me. You bring a kind of happiness that is difficult to put into words, and even the simplest moments feel brighter when I think of you.
 
-I wish you could see yourself through my eyes. You would understand just how precious you are to me.
+I may not always find the perfect words, but I hope you never doubt that you matter. Your smile, your heart, and the person you are mean more than you know.
 
-You are more than just my partner. You are my happiness, my peace, my favourite thought, and the person who makes my heart smile.
+If I could send one thing through this little screen, it would be a warm hug and a reminder that someone is thinking of you.
 
-Every moment with you is a memory I treasure. Even on difficult days, I want you to remember that you are loved, appreciated, and never taken for granted.
+Keep shining, Joy. You are one of a kind. ❤️`;
 
-I may not always have the perfect words, but one thing will always remain true:
+const gate=document.getElementById('gate'), loading=document.getElementById('loading'), letter=document.getElementById('letter');
+const pass=document.getElementById('pass'), error=document.getElementById('error');
+let typingTimer=null, typingIndex=0, speech=null;
 
-MY HEART CHOSE YOU. ❤️
-
-No matter the distance, the challenges, or the days ahead, I want to keep choosing you.
-
-I LOVE YOU MORE THAN WORDS CAN EVER EXPLAIN. 💋
-
-END OF MESSAGE.
-BUT NEVER THE END OF MY LOVE. ❤️`;
-
-let typingTimer = null;
-let typingIndex = 0;
-let unlockTimer = null;
-
-function unlock() {
-  const key = document.getElementById("key").value.trim();
-  const status = document.getElementById("status");
-  const button = document.getElementById("decryptBtn");
-
-  if (key !== secretKey) {
-    status.innerHTML = "<span style='color:#ff5555'>ACCESS DENIED ❌<br>Incorrect love key. Try again.</span>";
-    return;
-  }
-
-  button.disabled = true;
-  document.getElementById("login").style.display = "none";
-
-  const progress = document.getElementById("progress");
-  const bar = document.getElementById("bar");
-  progress.style.display = "block";
-  status.textContent = "Verifying your heart...";
-
-  let value = 0;
-  unlockTimer = setInterval(() => {
-    value += 2;
-    bar.style.width = value + "%";
-
-    if (value >= 100) {
-      clearInterval(unlockTimer);
-      status.textContent = "ACCESS GRANTED ❤️ LOVE UNLOCKED";
-
-      setTimeout(() => {
-        progress.style.display = "none";
-        document.getElementById("message").style.display = "block";
-        typeText();
-        // Voice is user-triggered for browser autoplay compatibility.
-      }, 700);
-    }
-  }, 35);
+function show(el){[gate,loading,letter].forEach(x=>x.classList.add('hidden'));el.classList.remove('hidden')}
+function unlock(){
+  if(pass.value.trim().toUpperCase()!==SECRET){error.textContent="That key doesn't match. Try again, my love.";return}
+  error.textContent="";show(loading);
+  const lines=["&gt; Finding the right words...","&gt; Gathering little moments...","&gt; Wrapping message in affection...","&gt; Decryption complete ♥"];
+  let p=0;const bar=document.getElementById('bar'),percent=document.getElementById('percent'),log=document.getElementById('log');
+  const timer=setInterval(()=>{p+=5;bar.style.width=p+'%';percent.textContent=p+'%';log.innerHTML=lines[Math.min(3,Math.floor(p/25))];if(p>=100){clearInterval(timer);show(letter);typeMessage();hearts()}},110);
 }
+document.getElementById('unlock').addEventListener('click',unlock);
+pass.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 
-function typeText() {
-  clearInterval(typingTimer);
-  typingIndex = 0;
-  const output = document.getElementById("typed");
-  output.textContent = "";
-
-  typingTimer = setInterval(() => {
-    output.textContent += fullMessage.charAt(typingIndex);
-    typingIndex++;
-    if (typingIndex >= fullMessage.length) clearInterval(typingTimer);
-  }, 28);
+function typeMessage(){
+  clearInterval(typingTimer);typingIndex=0;const target=document.getElementById('message');target.textContent='';
+  typingTimer=setInterval(()=>{target.textContent+=loveMessage.charAt(typingIndex++);if(typingIndex>=loveMessage.length)clearInterval(typingTimer)},30);
 }
-
-function getEnglishVoice() {
-  const voices = speechSynthesis.getVoices();
-  return voices.find(v => /^en-GB/i.test(v.lang)) ||
-         voices.find(v => /^en/i.test(v.lang)) || null;
+function chooseMaleSoundingVoice(){
+  const voices=window.speechSynthesis? speechSynthesis.getVoices():[];
+  if(!voices.length)return null;
+  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+  const pool=english.length?english:voices;
+  const maleHints=/male|man|david|mark|daniel|george|james|guy|ryan|fred|aaron|arthur|tom/i;
+  return pool.find(v=>maleHints.test(v.name))||pool.find(v=>/google.*english|english.*(us|uk|australia)/i.test(v.name))||pool[0];
 }
-
-function playVoice() {
-  if (!("speechSynthesis" in window)) {
-    document.getElementById("status").textContent = "Voice narration is not supported in this browser.";
-    return;
-  }
+function speak(){
+  if(!('speechSynthesis' in window)){document.getElementById('voiceStatus').textContent="Speech narration isn't supported by this browser.";return}
   speechSynthesis.cancel();
-
-  const narration = new SpeechSynthesisUtterance(fullMessage);
-  narration.lang = "en-GB";
-  narration.rate = 0.88;
-  narration.pitch = 1.08;
-  narration.volume = 1;
-
-  const voice = getEnglishVoice();
-  if (voice) narration.voice = voice;
-
-  narration.onstart = () => {
-    document.getElementById("status").textContent = "❤️ Your special message is being read...";
-  };
-  narration.onend = () => {
-    document.getElementById("status").textContent = "❤️ End of message. But never the end of my love.";
-  };
-  narration.onerror = () => {
-    document.getElementById("status").textContent = "Voice unavailable. Please try again.";
-  };
-
-  speechSynthesis.speak(narration);
+  speech=new SpeechSynthesisUtterance(loveMessage);
+  const voice=chooseMaleSoundingVoice();
+  if(voice)speech.voice=voice;
+  speech.lang=voice?voice.lang:'en-US';
+  speech.rate=0.88;speech.pitch=0.78;speech.volume=1;
+  speech.onstart=()=>document.getElementById('voiceStatus').textContent="Playing the message.";
+  speech.onend=()=>document.getElementById('voiceStatus').textContent="Message finished. Tap replay to hear it again.";
+  speech.onerror=()=>document.getElementById('voiceStatus').textContent="Your device couldn't play the narration. Check its text-to-speech settings.";
+  speechSynthesis.speak(speech);
 }
-
-function pauseVoice() {
-  if (!("speechSynthesis" in window)) return;
-  if (speechSynthesis.speaking) {
-    if (speechSynthesis.paused) speechSynthesis.resume();
-    else speechSynthesis.pause();
-  }
+document.getElementById('play').onclick=speak;
+document.getElementById('pause').onclick=()=>{if(window.speechSynthesis&&speechSynthesis.speaking){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}};
+document.getElementById('stop').onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();document.getElementById('voiceStatus').textContent="Narration stopped."};
+document.getElementById('replay').onclick=speak;
+function hearts(){
+  for(let i=0;i<18;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*25)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10500)},i*250);
 }
-
-function stopVoice() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-  document.getElementById("status").textContent = "Voice narration stopped ❤️";
-}
-
-function replayMessage() {
-  stopVoice();
-  typeText();
-  playVoice();
-}
-
-document.getElementById("key").addEventListener("keydown", event => {
-  if (event.key === "Enter") unlock();
-});
-
-setInterval(() => {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.textContent = ["❤️", "💕", "💗", "💖", "💘"][Math.floor(Math.random() * 5)];
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 25) + "px";
-  document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 7000);
-}, 450);
+if('speechSynthesis' in window)speechSynthesis.getVoices();
 </script>
 </body>
 </html>
