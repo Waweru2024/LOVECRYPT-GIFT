@@ -2,75 +2,219 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LOVECRYPT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVECRYPT | A Secret For You ❤️</title>
 <style>
-body{margin:0;background:#000;color:#00ff66;font-family:Consolas,monospace;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}
-.terminal{width:90%;max-width:720px;background:#000;border:2px solid #00ff66;padding:24px;box-shadow:0 0 20px #00ff66;z-index:1}
-input,button{width:100%;padding:12px;margin-top:14px;font-family:inherit}
-input{background:#000;color:#00ff66;border:1px solid #00ff66}
-button{background:#00ff66;color:#000;border:none;font-weight:bold;cursor:pointer}
-button:hover{box-shadow:0 0 15px #00ff66}
-#message{display:none;margin-top:20px}
-pre{white-space:pre-wrap;color:#00ff66}
-.heart{position:fixed;bottom:-20px;animation:float 5s linear;pointer-events:none;z-index:999}
-@keyframes float{from{transform:translateY(0);opacity:1}to{transform:translateY(-110vh);opacity:0}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at center,#25091b,#050008 75%);color:#ff4f9a;font-family:Consolas,monospace;display:flex;align-items:center;justify-content:center;overflow-x:hidden;padding:20px 0}
+.terminal{width:92%;max-width:650px;padding:25px;background:rgba(10,0,12,.96);border:1px solid #ff2f87;border-radius:15px;box-shadow:0 0 15px #ff2f87,0 0 45px rgba(255,47,135,.25);position:relative;z-index:2}
+.header{text-align:center;border-bottom:1px solid #702044;padding-bottom:15px}
+h1{color:#ff4f9a;text-shadow:0 0 15px #ff2f87;font-size:27px;letter-spacing:3px}
+.subtitle{color:#b77a99;font-size:11px}
+.line{color:#ff8cbd;font-size:13px;line-height:1.9}
+input,button{width:100%;padding:14px;margin-top:13px;font-family:inherit;border-radius:7px;font-size:14px}
+input{background:#120713;border:1px solid #ff4f9a;color:white;outline:none}
+input:focus{box-shadow:0 0 12px #ff2f87}
+button{background:linear-gradient(90deg,#ff247e,#ff70ae);color:#18000b;border:none;font-weight:bold;cursor:pointer;transition:.3s}
+button:hover{box-shadow:0 0 20px #ff2f87;transform:scale(1.02)}
+button:disabled{opacity:.5;cursor:wait}
+#status{margin-top:15px;font-size:12px;color:#ff8cbd;min-height:20px;text-align:center}
+.progress{width:100%;height:7px;background:#30101f;margin-top:12px;border-radius:10px;display:none;overflow:hidden}
+#bar{height:100%;width:0%;background:#ff4f9a;box-shadow:0 0 12px #ff2f87;transition:width .15s}
+#message{display:none;margin-top:25px;text-align:center;animation:reveal 1.5s ease}
+.big-heart{font-size:65px;display:block;margin:15px auto;animation:heartbeat 1s infinite;filter:drop-shadow(0 0 15px #ff2f87)}
+#typed{color:#ffd0e3;font-family:Georgia,serif;font-size:16px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center}
+.voice-controls{display:grid;gap:8px;margin:20px 0}
+.voice-controls button{background:#260c1b;color:#ff70ae;border:1px solid #ff4f9a;padding:12px}
+.voice-controls button:hover{background:#ff247e;color:white}
+.signature{color:#ff70ae;font-style:italic;margin-top:20px;font-size:17px}
+.footer{text-align:center;margin-top:25px;font-size:10px;color:#8d4268}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 7s linear forwards;z-index:1;opacity:.8}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.terminal{padding:20px}h1{font-size:21px}#typed{font-size:15px}}
 </style>
 </head>
 <body>
 <div class="terminal">
-<h2>LOVECRYPT SECURE TERMINAL</h2>
-<p>> Secure encrypted message detected.</p>
-<p>> Authorization required.</p>
-<input id="key" type="password" placeholder="Enter Decryption Key">
-<button onclick="unlock()">Decrypt</button>
-<div id="status"></div>
-<div id="message"><pre id="typed"></pre></div>
+  <div class="header">
+    <h1>❤️ LOVECRYPT ❤️</h1>
+    <div class="subtitle">PRIVATE ROMANTIC MESSAGE SYSTEM v3.0</div>
+  </div>
+  <br>
+  <div class="line">&gt; Initializing love protocol...</div>
+  <div class="line">&gt; Connection established ❤️</div>
+  <div class="line">&gt; A special message is waiting for you.</div>
+  <div class="line">&gt; Identity verification required.</div>
+
+  <div id="login">
+    <input type="password" id="key" placeholder="Enter your secret love key..." autocomplete="off">
+    <button id="decryptBtn" type="button" onclick="unlock()">❤️ DECRYPT MY LOVE</button>
+  </div>
+
+  <div id="status" aria-live="polite"></div>
+  <div class="progress" id="progress"><div id="bar"></div></div>
+
+  <div id="message">
+    <span class="big-heart">❤️</span>
+    <div class="voice-controls">
+      <button type="button" onclick="playVoice()">🔊 LISTEN TO MY HEART</button>
+      <button type="button" onclick="pauseVoice()">⏸ PAUSE / RESUME</button>
+      <button type="button" onclick="stopVoice()">⏹ STOP VOICE</button>
+      <button type="button" onclick="replayMessage()">💗 REPLAY MESSAGE</button>
+    </div>
+    <pre id="typed"></pre>
+    <div class="signature">Forever yours ❤️</div>
+  </div>
+
+  <div class="footer">ENCRYPTED WITH LOVE | AUTHORIZED HEARTS ONLY</div>
 </div>
+
 <script>
-const fullMessage=`❤️ ACCESS GRANTED ❤️
+const secretKey = "ILOVEYOU";
+const fullMessage = `MY DEAREST LOVE ❤️
 
-My love ❤️, you mean more to me than words can explain. 
+If you are reading this, it means you have successfully unlocked something special.
 
-Every day, I find another reason to fall deeper in love with you. 
+I wish you could see yourself through my eyes. You would understand just how precious you are to me.
 
-You're my happiness, my peace, and my favourite person. 
+You are more than just my partner. You are my happiness, my peace, my favourite thought, and the person who makes my heart smile.
 
-No matter what life brings,I want you to know that my heart is yours. 
+Every moment with you is a memory I treasure. Even on difficult days, I want you to remember that you are loved, appreciated, and never taken for granted.
 
-I love you endlessly, sweetheart. ❤️😘
+I may not always have the perfect words, but one thing will always remain true:
 
-— Your ❤`;
+MY HEART CHOSE YOU. ❤️
 
-function typeText(){
- let i=0,out=document.getElementById("typed");
- out.textContent="";
- const t=setInterval(()=>{
-   out.textContent+=fullMessage.charAt(i++);
-   if(i>=fullMessage.length) clearInterval(t);
- },35);
+No matter the distance, the challenges, or the days ahead, I want to keep choosing you.
+
+I LOVE YOU MORE THAN WORDS CAN EVER EXPLAIN. 💋
+
+END OF MESSAGE.
+BUT NEVER THE END OF MY LOVE. ❤️`;
+
+let typingTimer = null;
+let typingIndex = 0;
+let unlockTimer = null;
+
+function unlock() {
+  const key = document.getElementById("key").value.trim();
+  const status = document.getElementById("status");
+  const button = document.getElementById("decryptBtn");
+
+  if (key !== secretKey) {
+    status.innerHTML = "<span style='color:#ff5555'>ACCESS DENIED ❌<br>Incorrect love key. Try again.</span>";
+    return;
+  }
+
+  button.disabled = true;
+  document.getElementById("login").style.display = "none";
+
+  const progress = document.getElementById("progress");
+  const bar = document.getElementById("bar");
+  progress.style.display = "block";
+  status.textContent = "Verifying your heart...";
+
+  let value = 0;
+  unlockTimer = setInterval(() => {
+    value += 2;
+    bar.style.width = value + "%";
+
+    if (value >= 100) {
+      clearInterval(unlockTimer);
+      status.textContent = "ACCESS GRANTED ❤️ LOVE UNLOCKED";
+
+      setTimeout(() => {
+        progress.style.display = "none";
+        document.getElementById("message").style.display = "block";
+        typeText();
+        // Voice is user-triggered for browser autoplay compatibility.
+      }, 700);
+    }
+  }, 35);
 }
-function unlock(){
- const key=document.getElementById("key").value.trim();
- if(key==="ILOVEYOU"){
-   document.getElementById("status").textContent="Decrypting... ██████████ 100%";
-   setTimeout(()=>{
-      document.getElementById("message").style.display="block";
-      typeText();
-   },1500);
- }else{
-   document.getElementById("status").innerHTML="<span style='color:red'>ACCESS DENIED</span>";
- }
+
+function typeText() {
+  clearInterval(typingTimer);
+  typingIndex = 0;
+  const output = document.getElementById("typed");
+  output.textContent = "";
+
+  typingTimer = setInterval(() => {
+    output.textContent += fullMessage.charAt(typingIndex);
+    typingIndex++;
+    if (typingIndex >= fullMessage.length) clearInterval(typingTimer);
+  }, 28);
 }
-setInterval(()=>{
- let h=document.createElement("div");
- h.className="heart";
- h.textContent="❤️";
- h.style.left=Math.random()*100+"vw";
- h.style.fontSize=(20+Math.random()*20)+"px";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),5000);
-},500);
+
+function getEnglishVoice() {
+  const voices = speechSynthesis.getVoices();
+  return voices.find(v => /^en-GB/i.test(v.lang)) ||
+         voices.find(v => /^en/i.test(v.lang)) || null;
+}
+
+function playVoice() {
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("status").textContent = "Voice narration is not supported in this browser.";
+    return;
+  }
+  speechSynthesis.cancel();
+
+  const narration = new SpeechSynthesisUtterance(fullMessage);
+  narration.lang = "en-GB";
+  narration.rate = 0.88;
+  narration.pitch = 1.08;
+  narration.volume = 1;
+
+  const voice = getEnglishVoice();
+  if (voice) narration.voice = voice;
+
+  narration.onstart = () => {
+    document.getElementById("status").textContent = "❤️ Your special message is being read...";
+  };
+  narration.onend = () => {
+    document.getElementById("status").textContent = "❤️ End of message. But never the end of my love.";
+  };
+  narration.onerror = () => {
+    document.getElementById("status").textContent = "Voice unavailable. Please try again.";
+  };
+
+  speechSynthesis.speak(narration);
+}
+
+function pauseVoice() {
+  if (!("speechSynthesis" in window)) return;
+  if (speechSynthesis.speaking) {
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    else speechSynthesis.pause();
+  }
+}
+
+function stopVoice() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  document.getElementById("status").textContent = "Voice narration stopped ❤️";
+}
+
+function replayMessage() {
+  stopVoice();
+  typeText();
+  playVoice();
+}
+
+document.getElementById("key").addEventListener("keydown", event => {
+  if (event.key === "Enter") unlock();
+});
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = ["❤️", "💕", "💗", "💖", "💘"][Math.floor(Math.random() * 5)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 450);
 </script>
 </body>
 </html>
