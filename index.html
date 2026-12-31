@@ -1,192 +1,776 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09040d">
-<title>LOVECRYPT | For Joy</title>
+
+<title>LOVECRYPT | My Forever Love</title>
+
 <style>
-:root{--pink:#ff4fa3;--hot:#ff1f87;--gold:#ffd78a;--bg:#09040d;--panel:#140b18;--muted:#c6a9bd}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 50% 0%,#35112e 0,#16091b 38%,#07040b 78%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#ff4fa3 1px,transparent 1px),linear-gradient(90deg,#ff4fa3 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-.wrap{width:min(720px,92%);margin:0 auto;padding:32px 0 60px;position:relative;z-index:1}
-.brand{text-align:center;letter-spacing:5px;color:var(--pink);font-size:12px;font-weight:bold;text-shadow:0 0 15px #ff4fa3;margin:8px 0 28px}
-.panel{background:linear-gradient(145deg,rgba(35,14,36,.94),rgba(13,7,18,.96));border:1px solid rgba(255,79,163,.45);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 0 35px rgba(255,31,135,.13),inset 0 0 24px rgba(255,79,163,.04)}
-h1{text-align:center;font-size:clamp(30px,7vw,48px);margin:0 0 8px;letter-spacing:2px}
-h1 span{color:var(--pink);text-shadow:0 0 18px rgba(255,79,163,.65)}
-.subtitle{text-align:center;color:var(--muted);line-height:1.6;margin:0 0 26px}
-.terminal{font-family:ui-monospace,Consolas,monospace;color:#ff8fc4;background:#08050b;border:1px solid #52203e;border-radius:13px;padding:16px;line-height:1.7;font-size:13px;margin:20px 0}
-label{display:block;color:#f5c4dc;font-size:13px;margin:18px 0 8px}
-input{width:100%;background:#09060d;border:1px solid #743454;border-radius:10px;padding:15px;color:#fff;font-size:16px;outline:none}
-input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,79,163,.12)}
-button{border:0;border-radius:999px;padding:13px 21px;font-weight:bold;cursor:pointer;color:#190812;background:linear-gradient(90deg,#ff75b8,#ffd18d);box-shadow:0 5px 20px rgba(255,79,163,.2);transition:transform .2s}
-button:active{transform:scale(.97)}
-button.secondary{background:transparent;border:1px solid #b94d83;color:#ffd6e9;box-shadow:none}
-button:disabled{opacity:.4;cursor:not-allowed}
-.center{text-align:center}
-.mainbtn{width:100%;margin-top:16px}
-.error{min-height:20px;color:#ff8fba;text-align:center;font-size:13px;margin-top:12px}
-.hidden{display:none!important}
-.progress{height:8px;background:#32152b;border-radius:20px;overflow:hidden;margin:16px 0}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff278d,#ffd18d);box-shadow:0 0 15px #ff4fa3;transition:width .35s}
-.message{font-size:clamp(17px,4vw,20px);line-height:1.9;color:#ffe7f2;min-height:180px;white-space:pre-line}
-.signature{color:var(--gold);font-family:Georgia,serif;font-size:25px;font-style:italic;text-align:right;margin-top:20px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
-.heart{position:fixed;bottom:-30px;color:#ff5aa9;pointer-events:none;z-index:0;animation:floatUp linear forwards;text-shadow:0 0 12px #ff278d}
-@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-.bigheart{font-size:54px;text-align:center;color:#ff5aa9;text-shadow:0 0 25px #ff278d;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{transform:scale(1.12);filter:drop-shadow(0 0 15px #ff4fa3)}}
-.note{text-align:center;color:#a98b9e;font-size:11px;line-height:1.6;margin:24px 8px 0}
-.small{font-size:12px;color:#b99aad;text-align:center;margin-top:14px}
+:root {
+  --pink:#ff4fa3;
+  --hot:#ff1f87;
+  --gold:#ffd78a;
+  --bg:#09040d;
+  --panel:#140b18;
+  --muted:#c6a9bd;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 50% 0%,#35112e 0,#16091b 38%,#07040b 78%);
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background-image:
+    linear-gradient(#ff4fa3 1px,transparent 1px),
+    linear-gradient(90deg,#ff4fa3 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+
+.wrap {
+  width:min(720px,92%);
+  margin:0 auto;
+  padding:32px 0 60px;
+  position:relative;
+  z-index:1;
+}
+
+.brand {
+  text-align:center;
+  letter-spacing:5px;
+  color:var(--pink);
+  font-size:12px;
+  font-weight:bold;
+  text-shadow:0 0 15px #ff4fa3;
+  margin:8px 0 28px;
+}
+
+.panel {
+  background:linear-gradient(145deg,
+    rgba(35,14,36,.94),
+    rgba(13,7,18,.96));
+  border:1px solid rgba(255,79,163,.45);
+  border-radius:22px;
+  padding:clamp(22px,5vw,38px);
+  box-shadow:
+    0 0 35px rgba(255,31,135,.13),
+    inset 0 0 24px rgba(255,79,163,.04);
+}
+
+h1 {
+  text-align:center;
+  font-size:clamp(30px,7vw,48px);
+  margin:0 0 8px;
+  letter-spacing:2px;
+}
+
+h1 span {
+  color:var(--pink);
+  text-shadow:0 0 18px rgba(255,79,163,.65);
+}
+
+.subtitle {
+  text-align:center;
+  color:var(--muted);
+  line-height:1.7;
+  margin:0 0 26px;
+}
+
+.terminal {
+  font-family:ui-monospace,Consolas,monospace;
+  color:#ff8fc4;
+  background:#08050b;
+  border:1px solid #52203e;
+  border-radius:13px;
+  padding:16px;
+  line-height:1.8;
+  font-size:13px;
+  margin:20px 0;
+  overflow-wrap:anywhere;
+}
+
+label {
+  display:block;
+  color:#f5c4dc;
+  font-size:13px;
+  margin:18px 0 8px;
+}
+
+input {
+  width:100%;
+  background:#09060d;
+  border:1px solid #743454;
+  border-radius:10px;
+  padding:15px;
+  color:#fff;
+  font-size:16px;
+  outline:none;
+}
+
+input:focus {
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(255,79,163,.12);
+}
+
+button {
+  border:0;
+  border-radius:999px;
+  padding:13px 21px;
+  font-weight:bold;
+  cursor:pointer;
+  color:#190812;
+  background:linear-gradient(90deg,#ff75b8,#ffd18d);
+  box-shadow:0 5px 20px rgba(255,79,163,.2);
+  transition:transform .2s;
+}
+
+button:active { transform:scale(.97); }
+
+button.secondary {
+  background:transparent;
+  border:1px solid #b94d83;
+  color:#ffd6e9;
+  box-shadow:none;
+}
+
+.mainbtn {
+  width:100%;
+  margin-top:16px;
+}
+
+.error {
+  min-height:20px;
+  color:#ff8fba;
+  text-align:center;
+  font-size:13px;
+  margin-top:12px;
+}
+
+.hidden { display:none!important; }
+
+.progress {
+  height:8px;
+  background:#32152b;
+  border-radius:20px;
+  overflow:hidden;
+  margin:16px 0;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff278d,#ffd18d);
+  box-shadow:0 0 15px #ff4fa3;
+  transition:width .35s;
+}
+
+.message {
+  font-size:clamp(17px,4vw,20px);
+  line-height:1.9;
+  color:#ffe7f2;
+  min-height:180px;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}
+
+.signature {
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-style:italic;
+  text-align:right;
+  margin-top:20px;
+}
+
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:22px;
+}
+
+.bigheart {
+  font-size:54px;
+  text-align:center;
+  color:#ff5aa9;
+  text-shadow:0 0 25px #ff278d;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform:scale(1.12);
+    filter:drop-shadow(0 0 15px #ff4fa3);
+  }
+}
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  color:#ff5aa9;
+  pointer-events:none;
+  z-index:0;
+  animation:floatUp linear forwards;
+  text-shadow:0 0 12px #ff278d;
+}
+
+@keyframes floatUp {
+  to {
+    transform:translateY(-110vh) rotate(35deg);
+    opacity:0;
+  }
+}
+
+.note {
+  text-align:center;
+  color:#a98b9e;
+  font-size:11px;
+  line-height:1.6;
+  margin:24px 8px 0;
+}
+
+.small {
+  font-size:12px;
+  color:#b99aad;
+  text-align:center;
+  margin-top:14px;
+}
+
 </style>
 </head>
+
 <body>
+
 <div class="wrap">
-  <div class="brand">[ PRIVATE TRANSMISSION // HEART-TO-HEART ]</div>
+
+  <div class="brand">
+    [ PRIVATE TRANSMISSION // HEART-TO-HEART ]
+  </div>
+
+  <!-- PASSWORD GATE -->
+
   <section class="panel" id="gate">
+
     <h1>LOVE<span>CRYPT</span></h1>
-    <p class="subtitle">A little message, encrypted with love.<br>Prepared especially for <strong>Joy</strong> 💗</p>
+
+    <p class="subtitle">
+      A thousand miles apart.<br>
+      One heart connected to another. 💗
+      <br><br>
+      Prepared especially for
+      <strong>My Long-Distance Love</strong>.
+    </p>
+
     <div class="terminal">
       <div>&gt; INITIALIZING HEART_PROTOCOL...</div>
-      <div>&gt; RECIPIENT: JOY</div>
+      <div>&gt; CONNECTION: LONG DISTANCE</div>
+      <div>&gt; RECIPIENT: MY FOREVER LOVE</div>
       <div>&gt; MESSAGE STATUS: ENCRYPTED</div>
+      <div>&gt; DISTANCE: CANNOT BREAK THIS CONNECTION</div>
       <div>&gt; ACCESS: PRIVATE</div>
     </div>
-    <label for="pass">ENTER THE SECRET KEY</label>
-    <input id="pass" type="password" placeholder="Enter the password" autocomplete="off">
-    <button class="mainbtn" id="unlock">UNLOCK MY HEART ♥</button>
+
+    <label for="pass">ENTER OUR SECRET KEY</label>
+
+    <input
+      id="pass"
+      type="password"
+      placeholder="Enter our secret password"
+      autocomplete="off"
+    >
+
+    <button class="mainbtn" id="unlock">
+      UNLOCK MY HEART ♥
+    </button>
+
     <div class="error" id="error" aria-live="polite"></div>
+
   </section>
+
+
+  <!-- DECRYPTION SCREEN -->
 
   <section class="panel hidden" id="loading">
+
     <h1><span>DECRYPTING</span></h1>
-    <p class="subtitle">Opening a message written from the heart...</p>
-    <div class="terminal" id="log">&gt; Establishing secure connection...</div>
-    <div class="progress"><span id="bar"></span></div>
+
+    <p class="subtitle">
+      Distance is nothing when two hearts are connected...
+    </p>
+
+    <div class="terminal" id="log">
+      &gt; Establishing heart connection...
+    </div>
+
+    <div class="progress">
+      <span id="bar"></span>
+    </div>
+
     <p class="small" id="percent">0%</p>
+
   </section>
+
+
+  <!-- LOVE LETTER -->
 
   <section class="panel hidden" id="letter">
+
     <div class="bigheart">♥</div>
-    <h1>For <span>Joy</span></h1>
-    <p class="subtitle">One message. One special person. A thousand feelings.</p>
-    <div class="terminal">&gt; DECRYPTION COMPLETE<br>&gt; HEART CONNECTION: ESTABLISHED</div>
-    <div class="message" id="message"></div>
-    <div class="signature">Always thinking of you, ♥</div>
-    <div class="controls">
-      <button id="play">▶ Play message</button>
-      <button class="secondary" id="pause">Ⅱ Pause</button>
-      <button class="secondary" id="resume">▶ Resume</button>
-      <button class="secondary" id="stop">■ Stop</button>
-      <button class="secondary" id="replay">↻ Replay</button>
+
+    <h1>For <span>My Love</span></h1>
+
+    <p class="subtitle">
+      Different places. One love. One beautiful connection.
+    </p>
+
+    <div class="terminal">
+      &gt; DECRYPTION COMPLETE ♥<br>
+      &gt; HEART CONNECTION: ESTABLISHED<br>
+      &gt; DISTANCE: TEMPORARY<br>
+      &gt; LOVE: UNCONDITIONAL
     </div>
-    <p class="small" id="voiceStatus">Narration uses an available male-sounding device voice when one is provided.</p>
+
+    <div class="message" id="message"></div>
+
+    <div class="signature">
+      Forever yours, ♥
+    </div>
+
+    <div class="controls">
+
+      <button id="play">▶ Play message</button>
+
+      <button class="secondary" id="pause">
+        Ⅱ Pause
+      </button>
+
+      <button class="secondary" id="resume">
+        ▶ Resume
+      </button>
+
+      <button class="secondary" id="stop">
+        ■ Stop
+      </button>
+
+      <button class="secondary" id="replay">
+        ↻ Replay
+      </button>
+
+    </div>
+
+    <p class="small" id="voiceStatus">
+      Listen to a spoken message from my heart.
+    </p>
+
   </section>
-  <p class="note">LOVECRYPT v4 · Made with love, just for Joy<br>This is a playful password screen, not real encryption. The password and message are visible in the HTML source.</p>
+
+  <p class="note">
+    LOVECRYPT v5 · DISTANCE MEANS NOTHING WHEN LOVE IS REAL.
+    <br>
+    Made with love, especially for you. ❤️
+    <br>
+    This is a playful password screen, not real encryption.
+  </p>
+
 </div>
+
+
 <script>
+
+// ========================================
+// LOVECRYPT CONFIGURATION
+// ========================================
+
 const SECRET = "ILOVEYOU";
-const loveMessage = `Hey Joy,
 
-I just wanted to remind you how special you are to me. You bring a kind of happiness that is difficult to put into words, and even the simplest moments feel brighter when I think of you.
+const loveMessage = `Hey my love,
 
-I may not always find the perfect words, but I hope you never doubt that you matter. Your smile, your heart, and the person you are mean more than you know.
+Sometimes I wish I could reach through this screen, hold your hand, look into your eyes and remind you how much you mean to me.
 
-If I could send one thing through this little screen, it would be a warm hug and a reminder that someone is thinking of you.
+Being in a long-distance relationship isn't always easy. There are moments when I wish you were right here beside me, moments when I miss your hugs, your smile, your voice and even the little things we would normally take for granted.
 
-Keep shining, Joy. You are one of a kind. ❤️`;
+But despite the distance between us, I want you to know something.
 
-const gate=document.getElementById('gate'), loading=document.getElementById('loading'), letter=document.getElementById('letter');
-const pass=document.getElementById('pass'), error=document.getElementById('error');
-let typingTimer=null, typingIndex=0, speech=null;
+You are never far from my heart.
 
-function show(el){[gate,loading,letter].forEach(x=>x.classList.add('hidden'));el.classList.remove('hidden')}
-function unlock(){
-  if(pass.value.trim().toUpperCase()!==SECRET){error.textContent="That key doesn't match. Try again, my love.";return}
-  error.textContent="";show(loading);
-  const lines=["&gt; Finding the right words...","&gt; Gathering little moments...","&gt; Wrapping message in affection...","&gt; Decryption complete ♥"];
-  let p=0;const bar=document.getElementById('bar'),percent=document.getElementById('percent'),log=document.getElementById('log');
-  const timer=setInterval(()=>{p+=5;bar.style.width=p+'%';percent.textContent=p+'%';log.innerHTML=lines[Math.min(3,Math.floor(p/25))];if(p>=100){clearInterval(timer);show(letter);typeMessage();hearts()}},110);
-}
-document.getElementById('unlock').addEventListener('click',unlock);
-pass.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+I may not be physically beside you every day, but my feelings for you don't depend on distance. Every message, every call, every laugh and every little conversation means something special to me.
 
-function typeMessage(){
-  clearInterval(typingTimer);typingIndex=0;const target=document.getElementById('message');target.textContent='';
-  typingTimer=setInterval(()=>{target.textContent+=loveMessage.charAt(typingIndex++);if(typingIndex>=loveMessage.length)clearInterval(typingTimer)},30);
-}
-function chooseMaleSoundingVoice(){
-  const voices=window.speechSynthesis? speechSynthesis.getVoices():[];
-  if(!voices.length)return null;
-  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
-  const pool=english.length?english:voices;
-  const maleHints=/male|man|david|mark|daniel|george|james|guy|ryan|fred|aaron|arthur|tom/i;
-  return pool.find(v=>maleHints.test(v.name))||pool.find(v=>/google.*english|english.*(us|uk|australia)/i.test(v.name))||pool[0];
-}
-// Narration is deliberately plain text: decorative hearts and emoji stay on screen
-// but are never passed to text-to-speech.
-const narrationText = `Hey Joy.
+I don't want us to measure our love by the kilometres between us. I want us to measure it by the trust we build, the patience we show, the promises we keep and the effort we make for each other.
 
-I just wanted to remind you how special you are to me. You bring a kind of happiness that is difficult to put into words, and even the simplest moments feel brighter when I think of you.
+I know there will be difficult days. Days when we miss each other more than usual. Days when words might not be enough. But I hope we always remember why we chose each other.
 
-I may not always find the perfect words, but I hope you never doubt that you matter. Your smile, your heart, and the person you are mean more than you know.
+I don't just want someone to talk to through a screen. I want someone to grow with, laugh with, dream with and eventually create beautiful memories with in person.
 
-If I could send one thing through this little screen, it would be a warm hug and a reminder that someone is thinking of you.
+One day, I hope there will be no screens between us. No counting the days until our next call. No wishing that I could hug you from far away.
 
-Keep shining, Joy. You are one of a kind.`;
+Just you and me, finally together.
 
+Until that day comes, please remember that you are loved, appreciated and wanted.
+
+Thank you for being part of my life. Thank you for choosing us, even when distance makes things difficult.
+
+If I could send one thing through this screen right now, it would be the biggest hug, followed by a kiss on your forehead.
+
+I miss you. I choose you. And I look forward to the beautiful days waiting for us.
+
+No matter how far apart we are, my heart knows where it belongs.
+
+I LOVE YOU. ❤️`;
+
+
+const narrationText = loveMessage.replace(
+  "Hey my love,",
+  "Hey my love."
+);
+
+
+// ========================================
+// ELEMENTS
+// ========================================
+
+const gate = document.getElementById("gate");
+const loading = document.getElementById("loading");
+const letter = document.getElementById("letter");
+
+const pass = document.getElementById("pass");
+const error = document.getElementById("error");
+
+let typingTimer = null;
+let typingIndex = 0;
 let activeUtterance = null;
-function speak(){
-  if(!('speechSynthesis' in window)){
-    document.getElementById('voiceStatus').textContent="Speech narration isn't supported by this browser.";
+let decryptionTimer = null;
+
+
+// ========================================
+// SCREEN MANAGEMENT
+// ========================================
+
+function show(el) {
+
+  [gate, loading, letter].forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  el.classList.remove("hidden");
+}
+
+
+// ========================================
+// PASSWORD ACCESS
+// ========================================
+
+function unlock() {
+
+  if (pass.value.trim().toUpperCase() !== SECRET) {
+
+    error.textContent =
+      "That key doesn't match. Try again, my love. ❤️";
+
+    pass.focus();
     return;
   }
+
+  error.textContent = "";
+
+  if (decryptionTimer) {
+    clearInterval(decryptionTimer);
+  }
+
+  show(loading);
+
+  const lines = [
+    "> Finding the right words...",
+    "> Connecting two hearts...",
+    "> Gathering beautiful memories...",
+    "> Sending love across the distance...",
+    "> Decryption complete ♥"
+  ];
+
+  let progress = 0;
+
+  const bar = document.getElementById("bar");
+  const percent = document.getElementById("percent");
+  const log = document.getElementById("log");
+
+  bar.style.width = "0%";
+  percent.textContent = "0%";
+
+  decryptionTimer = setInterval(() => {
+
+    progress += 5;
+
+    bar.style.width = progress + "%";
+    percent.textContent = progress + "%";
+
+    log.textContent =
+      lines[Math.min(4, Math.floor(progress / 20))];
+
+    if (progress >= 100) {
+
+      clearInterval(decryptionTimer);
+      decryptionTimer = null;
+
+      show(letter);
+
+      typeMessage();
+      hearts();
+
+    }
+
+  }, 110);
+
+}
+
+document.getElementById("unlock")
+  .addEventListener("click", unlock);
+
+pass.addEventListener("keydown", event => {
+
+  if (event.key === "Enter") {
+    unlock();
+  }
+
+});
+
+
+// ========================================
+// TYPING ANIMATION
+// ========================================
+
+function typeMessage() {
+
+  clearInterval(typingTimer);
+
+  typingIndex = 0;
+
+  const target = document.getElementById("message");
+
+  target.textContent = "";
+
+  typingTimer = setInterval(() => {
+
+    target.textContent +=
+      loveMessage.charAt(typingIndex++);
+
+    if (typingIndex >= loveMessage.length) {
+      clearInterval(typingTimer);
+      typingTimer = null;
+    }
+
+  }, 25);
+
+}
+
+
+// ========================================
+// VOICE NARRATION
+// ========================================
+
+function chooseVoice() {
+
+  const voices = speechSynthesis.getVoices();
+
+  if (!voices.length) return null;
+
+  const english = voices.filter(voice =>
+    /^en(-|_)/i.test(voice.lang)
+  );
+
+  const pool = english.length ? english : voices;
+
+  const maleHints =
+    /male|david|mark|daniel|george|james|guy|ryan|fred|aaron|arthur|tom/i;
+
+  return pool.find(voice =>
+    maleHints.test(voice.name)
+  ) || pool[0];
+
+}
+
+
+function speak() {
+
+  if (!("speechSynthesis" in window)) {
+
+    document.getElementById("voiceStatus").textContent =
+      "Your browser does not support voice narration.";
+
+    return;
+  }
+
   speechSynthesis.cancel();
-  activeUtterance = new SpeechSynthesisUtterance(narrationText);
-  const voice = chooseMaleSoundingVoice();
-  if(voice) activeUtterance.voice = voice;
-  activeUtterance.lang = voice ? voice.lang : 'en-US';
-  activeUtterance.rate = 0.88;
-  activeUtterance.pitch = 0.78;
-  activeUtterance.volume = 1;
-  activeUtterance.onstart = () => {
-    document.getElementById('voiceStatus').textContent = "Playing the message.";
-  };
-  activeUtterance.onend = () => {
-    document.getElementById('voiceStatus').textContent = "Message finished. Tap replay to hear it again.";
-  };
-  activeUtterance.onerror = () => {
-    document.getElementById('voiceStatus').textContent = "Your device couldn't play the narration. Check its text-to-speech settings.";
-  };
-  speechSynthesis.speak(activeUtterance);
-}
-document.getElementById('play').onclick = speak;
-document.getElementById('pause').onclick = () => {
-  if(window.speechSynthesis && speechSynthesis.speaking && !speechSynthesis.paused){
-    speechSynthesis.pause();
-    document.getElementById('voiceStatus').textContent = "Paused. Tap Resume to continue.";
-  }
-};
-document.getElementById('resume').onclick = () => {
-  if(window.speechSynthesis && speechSynthesis.paused){
-    speechSynthesis.resume();
-    document.getElementById('voiceStatus').textContent = "Resuming the message.";
-  } else if(window.speechSynthesis && speechSynthesis.speaking){
-    document.getElementById('voiceStatus').textContent = "The message is already playing.";
+
+  activeUtterance =
+    new SpeechSynthesisUtterance(narrationText);
+
+  const voice = chooseVoice();
+
+  if (voice) {
+    activeUtterance.voice = voice;
+    activeUtterance.lang = voice.lang;
   } else {
-    speak();
+    activeUtterance.lang = "en-US";
   }
-};
-document.getElementById('stop').onclick = () => {
-  if(window.speechSynthesis) speechSynthesis.cancel();
-  document.getElementById('voiceStatus').textContent = "Narration stopped.";
-};
-document.getElementById('replay').onclick = speak;
-function hearts(){
-  for(let i=0;i<18;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*25)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10500)},i*250);
+
+  activeUtterance.rate = 0.88;
+  activeUtterance.pitch = 0.85;
+  activeUtterance.volume = 1;
+
+  activeUtterance.onstart = () => {
+
+    document.getElementById("voiceStatus").textContent =
+      "Playing a message from my heart... ❤️";
+
+  };
+
+  activeUtterance.onend = () => {
+
+    document.getElementById("voiceStatus").textContent =
+      "Message finished. Sending you another virtual hug. ❤️";
+
+  };
+
+  activeUtterance.onerror = () => {
+
+    document.getElementById("voiceStatus").textContent =
+      "Voice playback failed. Check your device text-to-speech settings.";
+
+  };
+
+  speechSynthesis.speak(activeUtterance);
+
 }
-if('speechSynthesis' in window)speechSynthesis.getVoices();
+
+
+// ========================================
+// AUDIO CONTROLS
+// ========================================
+
+document.getElementById("play").onclick = speak;
+
+document.getElementById("pause").onclick = () => {
+
+  if (
+    window.speechSynthesis &&
+    speechSynthesis.speaking &&
+    !speechSynthesis.paused
+  ) {
+
+    speechSynthesis.pause();
+
+    document.getElementById("voiceStatus").textContent =
+      "Narration paused.";
+
+  }
+
+};
+
+
+document.getElementById("resume").onclick = () => {
+
+  if (window.speechSynthesis && speechSynthesis.paused) {
+
+    speechSynthesis.resume();
+
+    document.getElementById("voiceStatus").textContent =
+      "Resuming narration...";
+
+  } else if (
+    window.speechSynthesis &&
+    speechSynthesis.speaking
+  ) {
+
+    document.getElementById("voiceStatus").textContent =
+      "The message is already playing.";
+
+  } else {
+
+    speak();
+
+  }
+
+};
+
+
+document.getElementById("stop").onclick = () => {
+
+  if (window.speechSynthesis) {
+    speechSynthesis.cancel();
+  }
+
+  document.getElementById("voiceStatus").textContent =
+    "Narration stopped.";
+
+};
+
+
+document.getElementById("replay").onclick = speak;
+
+
+// ========================================
+// FLOATING HEARTS
+// ========================================
+
+function hearts() {
+
+  for (let i = 0; i < 25; i++) {
+
+    setTimeout(() => {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      heart.textContent =
+        Math.random() > 0.5 ? "♥" : "♡";
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+      heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 10500);
+
+    }, i * 250);
+
+  }
+
+}
+
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+if ("speechSynthesis" in window) {
+  speechSynthesis.getVoices();
+}
+
 </script>
+
 </body>
 </html>
